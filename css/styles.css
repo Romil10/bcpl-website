@@ -392,12 +392,12 @@ html[lang="hi"] .closing h2 { letter-spacing: 0; }
 .mini-row .n { flex: 1; min-width: 0; font-size: var(--t-small); font-weight: var(--w-semibold); line-height: 1.35; }
 .mini-row .p { font-size: var(--t-small); font-weight: var(--w-bold); font-variant-numeric: tabular-nums; }
 .mini-empty { padding: var(--s-5) var(--s-4); color: var(--ink-3); font-size: var(--t-small); text-align: center; }
-.search.sm input { min-height: 48px; font-size: var(--t-small); box-shadow: none; }
+.search.sm input { min-height: 48px; font-size: var(--t-body); box-shadow: none; }
 .search.sm input:focus { box-shadow: 0 0 0 3px var(--focus); }
 .search.sm svg { left: var(--s-4); }
 .search.sm input { padding-left: var(--s-12); }
 .results { border: 1px solid var(--line-2); border-radius: var(--r-md); max-height: 296px; overflow-y: auto; overscroll-behavior: contain; }
-.results .mini-row .add { min-width: 80px; min-height: 40px; }
+.results .mini-row .add { min-width: 80px; min-height: 44px; }
 
 /* upload */
 .drop { display: grid; justify-items: center; gap: var(--s-3); padding: var(--s-8) var(--s-6); border: 1.5px dashed var(--ink-4); border-radius: var(--r-lg); text-align: center; background: var(--surface-2); transition: border-color var(--d-fast) var(--ease-out), background-color var(--d-fast) var(--ease-out); }
@@ -572,7 +572,12 @@ textarea.input { min-height: 88px; padding: var(--s-3) var(--s-4); resize: verti
   .sheet-body { padding: var(--s-5) var(--s-4); }
   .sheet-head { padding-left: var(--s-4); }
   .progress { padding: 0 var(--s-4); }
-  .sheet-foot { padding-left: var(--s-4); padding-right: var(--s-4); }
+  .sheet-foot { padding-left: var(--s-4); padding-right: var(--s-4); gap: var(--s-3); flex-wrap: wrap; }
+  .sheet-foot.foot-stack { flex-direction: column-reverse; align-items: stretch; gap: var(--s-2); }
+  .sheet-foot.foot-stack .foot-spacer { display: none; }
+  .sheet-foot.foot-stack .btn { width: 100%; }
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea { font-size: 16px; }
+  .last-booking .wrap { flex-wrap: wrap; padding-top: var(--s-2); padding-bottom: var(--s-2); }
   .grid2 { grid-template-columns: 1fr; }
   .slots { grid-template-columns: repeat(2, 1fr); }
   .consent { right: var(--s-4); }

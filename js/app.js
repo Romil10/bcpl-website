@@ -424,7 +424,7 @@
     renderBookStep();
   }
   function bookTotal() { return state.book && state.book.mode === "rx" ? 0 : priceOf(); }
-  function setFoot(html) { $("#book-foot").innerHTML = html; }
+  function setFoot(html) { var f = $("#book-foot"); f.innerHTML = html; f.classList.toggle("foot-stack", html.indexOf("foot-spacer") !== -1); }
   function footTotal() {
     var b = state.book;
     if (b.mode === "rx") return '<div class="total">' + esc(t("rx.label")) + "<b>" + esc(t("s4.rx_total")) + "</b></div>";
@@ -733,14 +733,14 @@
       pay + "</div>";
     $("#book-body").innerHTML = '<div class="step">' + html + "</div>";
     setFoot('<a class="btn btn-secondary" target="_blank" rel="noopener" href="' + esc(waLink(b.waDone || waText())) + '">' + svg("i-chat") + "<span>" + esc(t("ok.wa")) + "</span></a>" +
-      '<span style="flex:1"></span><button type="button" class="btn btn-primary" data-act="finish">' + esc(t("ok.done")) + "</button>");
+      '<span class="foot-spacer" style="flex:1"></span><button type="button" class="btn btn-primary" data-act="finish">' + esc(t("ok.done")) + "</button>");
   }
   function renderFail() {
     var b = state.book;
     var title = b.unsure ? t("fail.unsure_title") : t("fail.title"), lead = b.unsure ? t("fail.unsure_lead") : t("fail.lead");
     $("#book-step-title").textContent = title;
     $("#book-body").innerHTML = '<div class="step stack"><span class="done-ico bad">' + svg("i-alert", "ico") + "</span><h3 class=\"h-sm\">" + esc(title) + "</h3><p>" + esc(lead) + '</p><p class="note num">' + esc(t("fail.ref", { ref: b.failRef })) + "</p></div>";
-    setFoot('<button type="button" class="btn btn-secondary" data-act="retry">' + esc(t("fail.retry")) + '</button><span style="flex:1"></span><a class="btn btn-primary" target="_blank" rel="noopener" href="' + esc(waLink(waText())) + '">' + svg("i-chat") + "<span>" + esc(t("fail.wa")) + "</span></a>");
+    setFoot('<button type="button" class="btn btn-secondary" data-act="retry">' + esc(t("fail.retry")) + '</button><span class="foot-spacer" style="flex:1"></span><a class="btn btn-primary" target="_blank" rel="noopener" href="' + esc(waLink(waText())) + '">' + svg("i-chat") + "<span>" + esc(t("fail.wa")) + "</span></a>");
   }
 
   /* the last booking survives closing the sheet or reloading, so the ID and payment are never lost */

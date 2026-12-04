@@ -3,7 +3,7 @@
    (it ends in /exec). While it is empty the site runs in preview mode: bookings are
    kept in this browser only and the page says so plainly. */
 window.BCPL_CONFIG = {
-  API_URL: "",
+  API_URL: "https://script.google.com/macros/s/AKfycbxy7mKYrEn_-CCYgHqledrXzYV6jZLsrXXGaeGiWizw-UYgPio3mA4lk9HOIoIanniB/exec",
   lab: {
     name: "Bharat Clinical Pathlab",
     name_hi: "भारत क्लिनिकल पैथलैब",
